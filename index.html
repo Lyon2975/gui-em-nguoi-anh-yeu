@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gửi Người Con Gái Anh Thương | Tâm Thư Yêu Xa</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-cream: #fdf8f5;
+      --bg-blush: #f7eae4;
+      --rose-gold: #c98a7c;
+      --rose-deep: #9e5a52;
+      --burgundy: #5c272d;
+      --gold-accent: #d4af37;
+      --text-main: #3d2626;
+      --text-muted: #7a5c58;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(201, 138, 124, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.09) 0%, transparent 45%);
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Custom Blurred Background Layer */
+    #custom-bg-layer {
+      position: fixed;
+      inset: -12px;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(4px);
+      transform: scale(1.03);
+      opacity: 0;
+      transition: opacity 0.8s ease, filter 0.4s ease;
+      pointer-events: none;
+    }
+
+    #custom-bg-layer.active {
+      opacity: 1;
+    }
+
+    #custom-bg-tint {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(253, 248, 245, 0.48) 0%, rgba(247, 234, 228, 0.56) 50%, rgba(253, 248, 245, 0.64) 100%);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+
+    #custom-bg-tint.active {
+      opacity: 1;
+    }
+
+    /* Particle Canvas */
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* ==================== ENVELOPE OVERLAY ==================== */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #fffaf7 0%, #f5e2dc 60%, #ebd0c8 100%);
+      transition: opacity 1.1s ease, transform 1.1s ease, visibility 1.1s ease;
+      padding: 1.5rem;
+    }
+
+    #envelope-overlay.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(360px, 88vw);
+      height: min(240px, 58vw);
+      cursor: pointer;
+      perspective: 1200px;
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #f3d7cf, #e6bfb5);
+      border-radius: 14px;
+      box-shadow: 0 25px 50px -12px rgba(92, 39, 45, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+      overflow: hidden;
+    }
+
+    /* Inner Letter Card inside Envelope */
+    .envelope-letter-preview {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 8%;
+      height: 82%;
+      background: #fffdf9;
+      border-radius: 10px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      transform: translateY(15%);
+      transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+      border: 1px solid rgba(201, 138, 124, 0.3);
+    }
+
+    .envelope-wrapper.animating .envelope-letter-preview {
+      transform: translateY(-48%);
+    }
+
+    /* Envelope Front Pocket Flaps */
+    .envelope-front-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ecc5bb 0%, #dfb1a5 100%);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+      z-index: 3;
+      border-radius: 14px;
+    }
+
+    .envelope-front-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #ecc5bb 0%, #dfb1a5 100%);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+      z-index: 3;
+      border-radius: 14px;
+    }
+
+    .envelope-front-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #d9a79a 0%, #e9c0b5 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 4;
+      border-radius: 14px;
+      box-shadow: 0 -4px 12px rgba(92, 39, 45, 0.08);
+    }
+
+    /* Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #d8a294 0%, #e7bcb0 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 5;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      filter: drop-shadow(0 6px 8px rgba(92, 39, 45, 0.16));
+    }
+
+    .envelope-wrapper.animating .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #b53845, #781c26 75%, #541018 100%);
+      box-shadow:
+        0 8px 20px rgba(92, 39, 45, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.35),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f8e3c5;
+      font-size: 1.5rem;
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      animation: pulseSeal 2.2s infinite ease-in-out;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .envelope-wrapper.animating .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    /* ==================== COUPLE AVATARS ==================== */
+    .avatar-ring {
+      position: relative;
+      padding: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #d4af37, #f5d0c5, #9e5a52, #d4af37);
+      background-size: 300% 300%;
+      animation: gradientSpin 6s ease infinite;
+      box-shadow: 0 12px 30px rgba(158, 90, 82, 0.22);
+    }
+
+    @keyframes gradientSpin {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .heart-beat {
+      animation: heartBeat 1.5s infinite ease-in-out;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.22); }
+      35% { transform: scale(0.96); }
+      52% { transform: scale(1.16); }
+    }
+
+    /* ==================== PAPER LETTER STYLING ==================== */
+    .letter-paper {
+      background-color: #fffdfa;
+      background-image:
+        linear-gradient(to bottom, rgba(201, 138, 124, 0.07) 1px, transparent 1px),
+        radial-gradient(circle at top right, rgba(212, 175, 55, 0.08), transparent 50%);
+      background-size: 100% 2.15rem, 100% 100%;
+      box-shadow:
+        0 20px 60px rgba(92, 39, 45, 0.1),
+        0 1px 3px rgba(92, 39, 45, 0.06),
+        inset 0 0 40px rgba(247, 234, 228, 0.55);
+      border: 1px solid rgba(201, 138, 124, 0.28);
+    }
+
+    /* Staggered paragraph reveal */
+    .letter-line {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .letter-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==================== WEDDING CASCADE TIMELINE ==================== */
+    .timeline-spine {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, #c98a7c 10%, #d4af37 50%, #c98a7c 90%, transparent);
+      transform: translateX(-50%);
+    }
+
+    @media (max-width: 767px) {
+      .timeline-spine {
+        left: 20px;
+      }
+    }
+
+    /* Unfolding card animation (like online wedding invitations) */
+    .wedding-cascade-card {
+      opacity: 0;
+      transform: translateY(45px) scale(0.94) rotate(-1.5deg);
+      transition: all 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wedding-cascade-card.right-card {
+      transform: translateY(45px) scale(0.94) rotate(1.5deg);
+    }
+
+    .wedding-cascade-card.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(0deg);
+    }
+
+    /* Polaroid / Wedding Frame with FULL SIZE image preservation */
+    .fullsize-photo-frame {
+      background: #ffffff;
+      padding: 12px 12px 18px 12px;
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(92, 39, 45, 0.12);
+      border: 1px solid rgba(201, 138, 124, 0.25);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .fullsize-photo-frame:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 45px rgba(92, 39, 45, 0.18);
+    }
+
+    .fullsize-photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    /* Masonry Album for Full Size Photos */
+    .masonry-album {
+      column-count: 1;
+      column-gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .masonry-album {
+        column-count: 2;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .masonry-album {
+        column-count: 3;
+      }
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Vinyl Music Player */
+    .vinyl-spin {
+      animation: spinSlow 8s linear infinite;
+    }
+
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* View Mode (Hides edit buttons for pure presentation) */
+    body.view-only .edit-control {
+      display: none !important;
+    }
+
+    /* Toast Notification */
+    #toast-notification {
+      position: fixed;
+      bottom: 5.2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+    }
+
+    #toast-notification.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fdf8f5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d8a79c;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9e5a52;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#f2d3cb] selection:text-[#5c272d]">
+
+  <!-- Custom Blurred Background Image & Warm Translucent Overlay -->
+  <div id="custom-bg-layer"></div>
+  <div id="custom-bg-tint"></div>
+
+  <!-- Floating Romantic Particles Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Toast Status Pill -->
+  <div id="toast-notification" class="px-4 py-2 rounded-full bg-[#5c272d]/95 text-[#fdf8f5] text-xs font-medium shadow-xl backdrop-blur-md flex items-center gap-2 whitespace-nowrap">
+    <i class="fa-solid fa-circle-check text-[#f8e3c5]"></i>
+    <span id="toast-message">Đã lưu tự động!</span>
+  </div>
+
+  <!-- ==================== 1. OPENING ENVELOPE SCREEN ==================== -->
+  <div id="envelope-overlay">
+    <div class="text-center mb-8 px-4 max-w-md">
+      <p class="text-xs uppercase tracking-[0.28em] text-[#9e5a52] font-medium mb-2">Kỷ Niệm Hành Trình Yêu Xa</p>
+      <h1 class="font-script text-4xl sm:text-5xl text-[#5c272d] leading-tight">Gửi Người Con Gái Anh Thương</h1>
+      <p class="text-sm text-[#7a5c58] mt-2 italic">Có một lá thư nhỏ chứa đựng tất cả nỗi lòng của anh...</p>
+    </div>
+
+    <!-- 3D Interactive Envelope -->
+    <div id="envelope-trigger" class="envelope-wrapper" role="button" tabindex="0" aria-label="Mở tâm thư">
+      <div class="envelope-body">
+        <!-- Letter peeking inside -->
+        <div class="envelope-letter-preview">
+          <p class="font-script text-2xl text-[#9e5a52]">Tâm Thư</p>
+          <p class="text-[11px] text-[#7a5c58] mt-1 font-serif-luxury italic">Gửi người con gái anh thương...</p>
+          <div class="w-10 h-[1px] bg-[#d4af37] mx-auto my-2"></div>
+          <p class="text-[10px] text-[#9e5a52]/80">Cảm ơn em vì đã xuất hiện</p>
+        </div>
+
+        <!-- Envelope Flaps -->
+        <div class="envelope-front-left"></div>
+        <div class="envelope-front-right"></div>
+        <div class="envelope-front-bottom"></div>
+        <div class="envelope-flap"></div>
+
+        <!-- Wax Seal -->
+        <div class="wax-seal">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+      </div>
+    </div>
+
+    <button id="open-letter-btn" class="mt-9 px-7 py-3 rounded-full bg-gradient-to-r from-[#9e5a52] to-[#78353b] text-white text-sm font-medium tracking-wide shadow-lg shadow-[#9e5a52]/30 hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2.5">
+      <i class="fa-solid fa-envelope-open-text text-[#f8e3c5]"></i>
+      <span>Chạm Để Mở Tâm Thư</span>
+    </button>
+    <p class="text-[11px] text-[#7a5c58]/80 mt-3 flex items-center gap-1.5">
+      <i class="fa-solid fa-music text-[#c98a7c]"></i> Nhạc nền sẽ tự động vang lên khi mở thư
+    </p>
+  </div>
+
+  <!-- ==================== FLOATING CONTROLS (MUSIC & CUSTOMIZE) ==================== -->
+  <!-- Music Player Pill -->
+  <div class="fixed bottom-4 left-4 z-40 flex items-center gap-2.5 bg-white/90 backdrop-blur-md border border-[#c98a7c]/35 shadow-xl rounded-full p-2 pr-4 transition-all">
+    <button id="music-toggle-btn" title="Bật / Tắt nhạc" class="relative w-10 h-10 rounded-full bg-gradient-to-tr from-[#3d2626] via-[#5c272d] to-[#9e5a52] text-[#f8e3c5] flex items-center justify-center shadow-md">
+      <div id="vinyl-disc" class="w-full h-full rounded-full flex items-center justify-center vinyl-spin vinyl-paused border border-[#d4af37]/50">
+        <i class="fa-solid fa-music text-xs"></i>
+      </div>
+    </button>
+    <div class="flex flex-col max-w-[140px] sm:max-w-[180px]">
+      <span id="song-title-display" class="text-xs font-semibold text-[#5c272d] truncate">Giai Điệu Yêu Xa</span>
+      <span id="music-status-text" class="text-[10px] text-[#7a5c58]">Đang tạm dừng</span>
+    </div>
+    <!-- Upload custom MP3 button -->
+    <label for="audio-upload-input" title="Chọn bài nhạc MP3 của hai đứa" class="edit-control cursor-pointer ml-1 w-8 h-8 rounded-full bg-[#f7eae4] hover:bg-[#ecd3ca] text-[#9e5a52] flex items-center justify-center transition-colors">
+      <i class="fa-solid fa-folder-open text-xs"></i>
+    </label>
+    <input type="file" id="audio-upload-input" accept="audio/*" class="hidden" />
+  </div>
+
+  <!-- Top Right Quick Action Bar -->
+  <div class="fixed top-4 right-4 z-40 flex flex-wrap justify-end items-center gap-2 max-w-[92vw]">
+    <!-- Choose Blurred Background Photo -->
+    <label for="bg-image-input" title="Chọn một tấm ảnh làm phông nền mờ lãng mạn" class="edit-control cursor-pointer px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-[#c98a7c]/40 text-[#5c272d] text-xs font-medium shadow-md hover:bg-[#f7eae4] transition-all flex items-center gap-1.5">
+      <i class="fa-solid fa-panorama text-[#c98a7c]"></i>
+      <span>Chọn Ảnh Nền</span>
+    </label>
+    <input type="file" id="bg-image-input" accept="image/*" class="hidden" />
+
+    <!-- Remove Blurred Background Photo Button -->
+    <button id="quick-remove-bg-btn" title="Gỡ ảnh nền mờ để quay về nền mặc định" class="edit-control hidden px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-[#b53845]/35 text-[#b53845] text-xs font-medium shadow-md hover:bg-[#fdf2ee] transition-all items-center gap-1.5">
+      <i class="fa-solid fa-trash-can"></i>
+      <span>Xóa Ảnh Nền</span>
+    </button>
+
+    <!-- Customize Names & Avatars -->
+    <button id="open-customizer-btn" class="edit-control px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-[#c98a7c]/40 text-[#5c272d] text-xs font-medium shadow-md hover:bg-[#f7eae4] transition-all flex items-center gap-1.5">
+      <i class="fa-solid fa-wand-magic-sparkles text-[#c98a7c]"></i>
+      <span class="hidden sm:inline">Tên & Ảnh Đại Diện</span>
+      <span class="sm:hidden">Tùy Chỉnh</span>
+    </button>
+
+    <!-- Export Standalone HTML for Sending Online -->
+    <button id="export-standalone-btn" title="Đóng gói toàn bộ ảnh, nhạc và thư thành 1 file index.html siêu nhẹ để đưa lên mạng gửi người yêu" class="edit-control px-3.5 py-2 rounded-full bg-gradient-to-r from-[#d4af37] to-[#b5892e] text-white text-xs font-semibold shadow-md hover:brightness-105 transition-all flex items-center gap-1.5">
+      <i class="fa-solid fa-share-from-square"></i>
+      <span>Xuất File Gửi Ẻm</span>
+    </button>
+
+    <!-- Toggle View Mode -->
+    <button id="toggle-view-mode-btn" title="Ẩn các nút chỉnh sửa để xem trước giao diện khi gửi người yêu" class="px-3.5 py-2 rounded-full bg-[#5c272d]/90 backdrop-blur-md text-[#fdf8f5] text-xs font-medium shadow-md hover:bg-[#5c272d] transition-all flex items-center gap-1.5">
+      <i id="view-mode-icon" class="fa-solid fa-eye"></i>
+      <span id="view-mode-text">Chế Độ Xem</span>
+    </button>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="main-content" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-16 pb-28">
+
+    <!-- ==================== 2. COUPLE HEADER & DUAL AVATARS ==================== -->
+    <header class="text-center pt-6 pb-12">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f7eae4] border border-[#c98a7c]/30 text-[#9e5a52] text-xs font-medium tracking-wider uppercase mb-5 shadow-sm">
+        <i class="fa-solid fa-paper-plane text-[10px]"></i>
+        <span>Hành Trình Yêu Xa Của Chúng Mình</span>
+      </div>
+
+      <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-[#5c272d] drop-shadow-sm leading-tight">
+        Gửi Người Con Gái Anh Thương
+      </h1>
+      <p class="font-serif-luxury italic text-lg sm:text-xl text-[#7a5c58] mt-2 max-w-xl mx-auto">
+        “Khoảng cách địa lý chỉ là phép thử, còn em mãi là điều quý giá nhất thanh xuân của anh.”
+      </p>
+
+      <!-- Dual Circular Avatars -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10">
+        <!-- Boy Avatar -->
+        <div class="flex flex-col items-center group">
+          <div class="avatar-ring">
+            <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden bg-[#f7eae4]">
+              <img id="boy-avatar-img" src="https://placehold.co/400x400/f3d7cf/5c272d?text=Minh+Thuan" alt="Ảnh đại diện của Minh Thuận" class="w-full h-full object-cover" />
+              <label for="boy-avatar-input" class="edit-control absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs cursor-pointer">
+                <i class="fa-solid fa-camera text-base mb-1"></i>
+                <span>Đổi ảnh</span>
+              </label>
+              <input type="file" id="boy-avatar-input" accept="image/*" class="hidden" />
+            </div>
+          </div>
+          <h2 id="boy-name-display" class="font-serif-luxury text-2xl font-bold text-[#5c272d] mt-3">Minh Thuận</h2>
+          <span class="text-xs text-[#7a5c58]">Người luôn chờ em</span>
+        </div>
+
+        <!-- Heart Connector -->
+        <div class="flex flex-col items-center my-1 sm:my-0">
+          <div class="w-12 h-12 rounded-full bg-white shadow-md border border-[#c98a7c]/30 flex items-center justify-center text-[#b53845] heart-beat">
+            <i class="fa-solid fa-heart text-xl"></i>
+          </div>
+          <div class="mt-2 px-3 py-1 rounded-full bg-white/80 border border-[#d4af37]/40 text-[11px] font-medium text-[#9e5a52]">
+            <span id="distance-badge">Đợi anh nhé nhất định anh sẽ cưới em</span>
+          </div>
+        </div>
+
+        <!-- Girl Avatar -->
+        <div class="flex flex-col items-center group">
+          <div class="avatar-ring">
+            <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden bg-[#f7eae4]">
+              <img id="girl-avatar-img" src="https://placehold.co/400x400/f7eae4/9e5a52?text=Thu+Ha" alt="Ảnh đại diện của Thu Hà" class="w-full h-full object-cover" />
+              <label for="girl-avatar-input" class="edit-control absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs cursor-pointer">
+                <i class="fa-solid fa-camera text-base mb-1"></i>
+                <span>Đổi ảnh</span>
+              </label>
+              <input type="file" id="girl-avatar-input" accept="image/*" class="hidden" />
+            </div>
+          </div>
+          <h2 id="girl-name-display" class="font-serif-luxury text-2xl font-bold text-[#5c272d] mt-3">Thu Hà</h2>
+          <span class="text-xs text-[#7a5c58]">Cô giáo mầm non của anh</span>
+        </div>
+      </div>
+
+      <!-- Scroll Down Cue -->
+      <div class="mt-12 flex flex-col items-center text-[#9e5a52]/80 animate-bounce">
+        <span class="text-xs tracking-widest uppercase mb-1">Lướt xuống đọc thư nhé</span>
+        <i class="fa-solid fa-chevron-down text-sm"></i>
+      </div>
+    </header>
+
+    <!-- ==================== 3. ANIMATED LOVE LETTER ("TÂM THƯ") ==================== -->
+    <section id="love-letter-section" class="my-8">
+      <div class="letter-paper rounded-3xl p-6 sm:p-10 md:p-14 relative overflow-hidden">
+        <!-- Decorative Corner Ornaments -->
+        <div class="absolute top-4 left-4 text-[#d4af37]/40 text-2xl"><i class="fa-solid fa-feather-pointed"></i></div>
+        <div class="absolute top-4 right-4 text-[#d4af37]/40 text-2xl"><i class="fa-regular fa-heart"></i></div>
+
+        <!-- Letter Header -->
+        <div class="text-center border-b border-[#c98a7c]/25 pb-6 mb-8">
+          <p class="text-xs uppercase tracking-[0.25em] text-[#9e5a52]">Tâm Thư</p>
+          <h2 class="font-script text-4xl sm:text-5xl text-[#5c272d] mt-1">Gửi Người Con Gái Anh Thương</h2>
+          <p class="text-xs text-[#7a5c58] mt-2 italic">Cảm ơn em, hi vọng em bớt chút thời gian ra đọc nhé, trong đấy chứa tất cả những gì anh muốn nói...</p>
+        </div>
+
+        <!-- Letter Body Paragraphs with Staggered Reveal -->
+        <div id="letter-paragraphs" class="space-y-5 text-[15.5px] sm:text-[17px] leading-[1.9] text-[#3d2626] font-normal">
+          <p class="letter-line">
+            Trước hết chúc mừng em đã chính thức hoàn thành con đường đại học đầy vất vả, khép lại hành trình học tập và giờ em sẽ đứng trên cương vị của một <span class="font-semibold text-[#9e5a52]">cô giáo mầm non</span>. Hãy thật cố gắng nhé!
+          </p>
+
+          <p class="letter-line">
+            Có đôi lời muốn nhắn nhủ với em, lẽ ra anh đã muốn nói trực tiếp với em nhưng lời đến đầu môi lại nghẹn lại, vì vậy anh viết lá thư này gửi gắm đến em về tương lai và chuyện tình cảm của hai chúng mình. Trong lúc viết lá thư này cho em anh đã nghẹn lại vài lần, anh đã cố không khóc nhưng nước mắt anh lăn trên má lúc nào không hay. Những giọt nước mắt đó chẳng hề buồn, có lẽ là hạnh phúc mà anh đã cất giấu trong lòng giờ anh chẳng cần phải giấu nữa. Anh cứ nghĩ anh sẽ chẳng khóc lúc rời xa em hihi, không ngờ giờ lại như thế này.
+          </p>
+
+          <p class="letter-line">
+            Khoảng thời gian có em bên cạnh là lúc hạnh phúc nhất thời sinh viên của anh. Cảm ơn em đã xuất hiện và yêu lấy anh bằng cả trái tim, yêu anh bằng tất cả những gì em có.
+          </p>
+
+          <p class="letter-line font-medium text-[#5c272d]">
+            Hai đứa mình chính thức bước vào hành trình yêu xa rồi.
+          </p>
+
+          <p class="letter-line">
+            Giờ những cuộc gọi và những dòng tin nhắn sẽ thay cho những cái ôm những lúc mệt mỏi, những cái thơm má mỗi lúc gặp nhau.
+          </p>
+
+          <!-- Highlighted Quote 1 -->
+          <blockquote class="letter-line my-6 px-6 py-4 rounded-2xl bg-[#f7eae4]/80 border-l-4 border-[#9e5a52] italic font-serif-luxury text-xl sm:text-2xl text-[#5c272d]">
+            “Người ta thường nói: tình yêu thật sẽ luôn được thử thách bằng khoảng cách địa lý.”
+          </blockquote>
+
+          <p class="letter-line">
+            Có lẽ đây là thử thách lớn cho hai chúng mình, liệu tình yêu có đủ lớn để ta có thể bên nhau cả đời không. Anh hy vọng tình yêu của chúng mình sẽ lớn hơn bất kì thử thách nào ngoài kia.
+          </p>
+
+          <p class="letter-line">
+            Anh biết khoảng thời gian mình xa nhau sẽ có những lúc em tủi thân khi thấy người ta có đôi có cặp ngoài phố, sẽ có những ngày mệt mỏi chỉ muốn một cái ôm thật chặt mà anh lại chưa thể chạy tới ngay bên cạnh.
+          </p>
+
+          <p class="letter-line">
+            Khoảng cách chỉ làm những cái ôm sau này thêm chặt hơn, làm những lần gặp lại thêm trân trọng hơn thôi. Anh hứa sẽ luôn dành thời gian lắng nghe em mỗi ngày, luôn thành thật, kiên nhẫn và cố gắng hết mình để rút ngắn khoảng cách giữa hai đứa mình sớm nhất có thể.
+          </p>
+
+          <!-- Highlighted Quote 2 -->
+          <div class="letter-line my-7 p-6 rounded-2xl bg-gradient-to-r from-[#fdf2ee] via-[#f9e5df] to-[#fdf2ee] border border-[#d4af37]/45 text-center shadow-sm">
+            <p class="font-script text-3xl sm:text-4xl text-[#9e5a52] mb-2">“Anh sẽ cưới em”</p>
+            <p class="text-sm sm:text-base text-[#5c272d] italic">
+              Đó không chỉ là lời hứa mà là lời cam đoan anh nói bằng trái tim, bằng tình yêu của anh và cả quãng thanh xuân đẹp nhất khi có em.
+            </p>
+          </div>
+
+          <p class="letter-line">
+            Cuộc sống nhiều điều chẳng thể biết trước được, nếu sau này hai ta chẳng thể bên nhau như đã hứa thì đừng buồn nhé, cũng đừng ngoảnh lại. Hãy cười thật tươi, sống thật hạnh phúc, yêu những gì em yêu, thích những gì em thích. Ký ức về chúng mình hãy để anh giữ thay em.
+          </p>
+
+          <p class="letter-line">
+            Nhưng anh vẫn luôn hi vọng điều đó đừng đến với chúng mình. Anh chỉ muốn điều đến với hai ta lúc gặp lại hãy là <span class="px-2 py-0.5 rounded bg-[#f7eae4] font-bold text-[#9e5a52] tracking-wide">NHÀ</span> trong ánh mắt của nhau.
+          </p>
+
+          <p class="letter-line">
+            Giờ có lẽ chúng mình sẽ phải xa nhau một thời gian nên những lúc không có anh bên cạnh em phải thật vui vẻ nhé, anh sẽ cố gắng để hai chúng mình bên nhau sớm nhất có thể.
+          </p>
+        </div>
+
+        <!-- Letter Signature -->
+        <div class="letter-line mt-10 pt-6 border-t border-[#c98a7c]/25 flex flex-col items-end text-right">
+          <p class="text-sm italic text-[#7a5c58]">Thương em rất nhiều,</p>
+          <p id="letter-signature-name" class="font-script text-4xl text-[#5c272d] mt-1">Minh Thuận</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. WEDDING-INVITATION STYLE PHOTO CASCADE & TIMELINE ==================== -->
+    <section id="timeline-section" class="my-20">
+      <div class="text-center mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#9e5a52] font-medium">Chặng Đường Đã Qua & Sắp Tới</span>
+        <h2 class="font-script text-4xl sm:text-5xl text-[#5c272d] mt-1">Hành Trình Yêu Thương</h2>
+        <p class="text-sm text-[#7a5c58] mt-2 max-w-md mx-auto">
+          Từng khoảnh khắc mình bên nhau đều được giữ trọn vẹn, không cắt xén, như cách anh trân trọng mọi điều thuộc về em.
+        </p>
+      </div>
+
+      <!-- Vertical Timeline Container -->
+      <div class="relative py-4">
+        <div class="timeline-spine"></div>
+
+        <div id="timeline-items-container" class="space-y-14 sm:space-y-20">
+          <!-- Timeline Items rendered dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Add New Milestone Button -->
+      <div class="edit-control text-center mt-12">
+        <button id="add-milestone-btn" class="px-5 py-2.5 rounded-full bg-white border border-[#c98a7c] text-[#9e5a52] text-xs font-semibold shadow-sm hover:bg-[#f7eae4] transition-all inline-flex items-center gap-2">
+          <i class="fa-solid fa-plus"></i>
+          <span>Thêm Mốc Thời Gian Kỷ Niệm</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FULL-SIZE PHOTO ALBUM ("ALBUM KỶ NIỆM") ==================== -->
+    <section id="album-section" class="my-20 pt-8 border-t border-[#c98a7c]/25">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-[0.25em] text-[#9e5a52] font-medium">Lưu Giữ Thanh Xuân</span>
+        <h2 class="font-script text-4xl sm:text-5xl text-[#5c272d] mt-1">Album Kỷ Niệm Của Hai Đứa</h2>
+        <p class="text-sm text-[#7a5c58] mt-2 max-w-lg mx-auto">
+          Thêm những bức ảnh của tụi mình vào đây nhé — mọi bức ảnh đều giữ nguyên kích thước gốc toàn khung hình.
+        </p>
+
+        <!-- Upload Multiple Full-Size Photos Button -->
+        <div class="edit-control mt-6 flex flex-wrap items-center justify-center gap-3">
+          <label for="album-upload-input" class="cursor-pointer px-6 py-3 rounded-full bg-gradient-to-r from-[#9e5a52] to-[#78353b] text-white text-sm font-medium shadow-lg shadow-[#9e5a52]/25 hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2">
+            <i class="fa-solid fa-images"></i>
+            <span>+ Thêm Ảnh Kỷ Niệm (Full Size)</span>
+          </label>
+          <input type="file" id="album-upload-input" accept="image/*" multiple class="hidden" />
+        </div>
+      </div>
+
+      <!-- Masonry Full-Size Gallery -->
+      <div id="album-masonry-grid" class="masonry-album">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center pt-10 pb-8 border-t border-[#c98a7c]/25 text-[#7a5c58]">
+      <div class="mb-6">
+        <button id="replay-envelope-btn" type="button" class="px-6 py-3 rounded-full bg-white/95 hover:bg-[#f7eae4] border border-[#c98a7c]/50 text-[#5c272d] text-sm font-medium shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2">
+          <i class="fa-solid fa-envelope-open-text text-[#9e5a52]"></i>
+          <span>Mở Lại Phong Bì Thư</span>
+        </button>
+      </div>
+      <p class="font-script text-3xl text-[#5c272d]">Mãi là Nhà trong ánh mắt của nhau</p>
+      <p class="text-xs mt-2">Dành tặng người con gái anh thương • Hành trình yêu xa</p>
+    </footer>
+  </main>
+
+  <!-- ==================== CUSTOMIZER MODAL (NAMES & AVATARS) ==================== -->
+  <div id="customizer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-[#fffdfa] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-[#c98a7c]/30 relative">
+      <button id="close-customizer-btn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#f7eae4] text-[#5c272d] flex items-center justify-center hover:bg-[#ecd3ca]">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h3 class="font-serif-luxury text-2xl font-bold text-[#5c272d] mb-1">Tùy Chỉnh Thông Tin Hai Đứa</h3>
+      <p class="text-xs text-[#7a5c58] mb-5">Thay đổi tên hiển thị, dòng trạng thái yêu xa và lời ký tên cuối thư.</p>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#5c272d] mb-1">Tên của Anh</label>
+          <input type="text" id="input-boy-name" value="Minh Thuận" class="w-full px-3.5 py-2.5 rounded-xl border border-[#c98a7c]/40 bg-white text-sm focus:outline-none focus:border-[#9e5a52]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#5c272d] mb-1">Tên của Em</label>
+          <input type="text" id="input-girl-name" value="Thu Hà" class="w-full px-3.5 py-2.5 rounded-xl border border-[#c98a7c]/40 bg-white text-sm focus:outline-none focus:border-[#9e5a52]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#5c272d] mb-1">Dòng trạng thái ở giữa (VD: Hà Nội ↔ Sơn La • 300km)</label>
+          <input type="text" id="input-distance-text" value="Đợi anh nhé nhất định anh sẽ cưới em" class="w-full px-3.5 py-2.5 rounded-xl border border-[#c98a7c]/40 bg-white text-sm focus:outline-none focus:border-[#9e5a52]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#5c272d] mb-1">Chữ ký cuối thư</label>
+          <input type="text" id="input-signature-text" value="Minh Thuận" class="w-full px-3.5 py-2.5 rounded-xl border border-[#c98a7c]/40 bg-white text-sm focus:outline-none focus:border-[#9e5a52]" />
+        </div>
+        <div class="pt-2 border-t border-[#c98a7c]/20">
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-semibold text-[#5c272d]">Độ mờ của ảnh nền (0px = Rõ nét 100%)</label>
+            <span id="blur-value-label" class="text-xs text-[#9e5a52] font-medium">4px</span>
+          </div>
+          <input type="range" id="input-bg-blur" min="0" max="24" value="4" class="w-full accent-[#9e5a52]" />
+          <button id="remove-bg-btn" type="button" class="mt-2 text-xs text-[#b53845] hover:underline">
+            Xóa ảnh nền hiện tại
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2">
+        <button id="save-customizer-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#9e5a52] to-[#78353b] text-white text-sm font-medium shadow-md hover:opacity-95 transition">
+          Lưu Thay Đổi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL-SIZE LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <button id="close-lightbox-btn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 text-white hover:bg-white/30 flex items-center justify-center text-lg">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="max-w-5xl max-h-[92vh] flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="Ảnh phóng to toàn khung" class="max-w-full max-h-[82vh] object-contain rounded-xl shadow-2xl" />
+      <p id="lightbox-caption" class="text-white/90 font-serif-luxury italic text-lg mt-3 text-center"></p>
+    </div>
+  </div>
+
+  <!-- Hidden file input for replacing timeline photos -->
+  <input type="file" id="timeline-photo-replacer" accept="image/*" class="hidden" />
+
+  <!-- Embedded State Storage for Standalone Exported File -->
+  <script id="embedded-love-state" type="application/json">null</script>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /**
+     * 0. PERSISTENT STORAGE (INDEXEDDB) & TOAST HELPER
+     */
+    const toastEl = document.getElementById('toast-notification');
+    const toastMsgEl = document.getElementById('toast-message');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastMsgEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2800);
+    }
+
+    function fileToDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Compress large images lightly (max 1200px wide, 0.82 quality) while keeping 100% original aspect ratio
+    function optimizeImageFile(file, maxWidth = 1200, quality = 0.82) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const targetWidth = Math.min(img.width, maxWidth);
+            const ratio = targetWidth / img.width;
+            const offscreen = document.createElement('canvas');
+            offscreen.width = targetWidth;
+            offscreen.height = Math.round(img.height * ratio);
+            const octx = offscreen.getContext('2d');
+            octx.drawImage(img, 0, 0, offscreen.width, offscreen.height);
+            resolve(offscreen.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(event.target.result);
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Re-compress already stored DataURL images to keep total HTML file well under GitHub's 25MB limit
+    function compressDataUrl(dataUrl, maxWidth = 1000, quality = 0.74) {
+      return new Promise((resolve) => {
+        if (!dataUrl || !dataUrl.startsWith('data:image')) {
+          resolve(dataUrl);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          const targetWidth = Math.min(img.width, maxWidth);
+          const ratio = targetWidth / img.width;
+          const offscreen = document.createElement('canvas');
+          offscreen.width = targetWidth;
+          offscreen.height = Math.round(img.height * ratio);
+          const octx = offscreen.getContext('2d');
+          octx.drawImage(img, 0, 0, offscreen.width, offscreen.height);
+          resolve(offscreen.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    // IndexedDB Wrapper for large storage capacity
+    const DB_NAME = 'GuiNguoiConGaiAnhThuongDB';
+    const STORE_NAME = 'memoryStore';
+
+    function openLoveDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, 1);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function saveAppStateToDB(stateObj) {
+      try {
+        const db = await openLoveDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(stateObj, 'currentState');
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (err) {
+        console.warn('IndexedDB save warning:', err);
+      }
+    }
+
+    async function loadAppStateFromDB() {
+      try {
+        const db = await openLoveDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get('currentState');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (err) {
+        return null;
+      }
+    }
+
+    // Central Application State
+    let appState = {
+      boyName: 'Minh Thuận',
+      girlName: 'Thu Hà',
+      distanceText: 'Đợi anh nhé nhất định anh sẽ cưới em',
+      signatureText: 'Minh Thuận',
+      boyAvatar: 'https://placehold.co/400x400/f3d7cf/5c272d?text=Minh+Thuan',
+      girlAvatar: 'https://placehold.co/400x400/f7eae4/9e5a52?text=Thu+Ha',
+      bgImage: '',
+      bgBlur: 4,
+      customAudioDataUrl: '',
+      customAudioTitle: 'Giai Điệu Yêu Xa',
+      milestones: [
+        {
+          id: 'm1',
+          date: 'Ngày Đầu Gặp Gỡ',
+          title: 'Khoảnh Khắc Ánh Mắt Chạm Nhau',
+          description: 'Ngày mà anh biết thanh xuân của mình từ đây đã có thêm một người đặc biệt để thương và che chở.',
+          image: 'https://placehold.co/800x550/f7eae4/5c272d?text=Anh+Ky+Niem+1+(Nhan+De+Thay+Anh)'
+        },
+        {
+          id: 'm2',
+          date: 'Những Tháng Ngày Sinh Viên',
+          title: 'Hạnh Phúc Giản Đơn Bên Em',
+          description: 'Những buổi chiều cùng nhau đi dạo, những cái ôm mỗi lúc mệt mỏi — quãng thời gian đẹp nhất thời sinh viên của anh.',
+          image: 'https://placehold.co/800x600/f3d7cf/9e5a52?text=Anh+Ky+Niem+2+(Full+Size)'
+        },
+        {
+          id: 'm3',
+          date: 'Cột Mốc Trưởng Thành',
+          title: 'Tốt Nghiệp & Trở Thành Cô Giáo Mầm Non',
+          description: 'Chúc mừng cô gái nhỏ của anh đã khép lại chặng đường đại học vất vả để bước sang trang mới đầy tự hào.',
+          image: 'https://placehold.co/800x550/f7eae4/5c272d?text=Anh+Ky+Niem+3+(Full+Size)'
+        },
+        {
+          id: 'm4',
+          date: 'Hành Trình Yêu Xa',
+          title: 'Hẹn Ngày Gặp Lại Là “NHÀ”',
+          description: 'Dù tạm xa nhau một thời gian, tình yêu của anh vẫn luôn hướng về em mỗi ngày. Anh sẽ cưới em!',
+          image: 'https://placehold.co/800x550/f3d7cf/9e5a52?text=Anh+Ky+Niem+4+(Full+Size)'
+        }
+      ],
+      albumPhotos: [
+        {
+          id: 'a1',
+          src: 'https://placehold.co/700x900/f7eae4/5c272d?text=Anh+Doc+Full+Size+1',
+          caption: 'Nụ cười của em luôn là nắng ấm trong lòng anh'
+        },
+        {
+          id: 'a2',
+          src: 'https://placehold.co/900x650/f3d7cf/9e5a52?text=Anh+Ngang+Full+Size+2',
+          caption: 'Cùng nhau đi qua những ngày tháng tươi đẹp nhất'
+        },
+        {
+          id: 'a3',
+          src: 'https://placehold.co/750x850/f7eae4/5c272d?text=Anh+Ky+Niem+Full+Size+3',
+          caption: 'Hẹn ngày gặp lại thật gần nhé!'
+        }
+      ]
+    };
+
+    async function persistChanges(notifyText = 'Đã tự động lưu lại!') {
+      await saveAppStateToDB(appState);
+      if (notifyText) showToast(notifyText);
+    }
+
+    /**
+     * 1. FLOATING PARTICLE SYSTEM (Petals, Hearts & Golden Dust)
+     */
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset(true);
+      }
+      reset(initial = false) {
+        this.x = Math.random() * canvas.width;
+        this.y = initial ? Math.random() * canvas.height : -20;
+        this.size = Math.random() * 5 + 2.5;
+        this.speedY = Math.random() * 0.7 + 0.3;
+        this.speedX = (Math.random() - 0.5) * 0.6;
+        this.opacity = Math.random() * 0.55 + 0.2;
+        this.type = Math.random() > 0.65 ? 'heart' : (Math.random() > 0.4 ? 'petal' : 'sparkle');
+        this.rotation = Math.random() * Math.PI * 2;
+        this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+        const colors = ['#d4af37', '#e5989b', '#c98a7c', '#f4acb7', '#b53845'];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + Math.sin(this.y * 0.015) * 0.35;
+        this.rotation += this.rotationSpeed;
+        if (this.y > canvas.height + 20) {
+          this.reset(false);
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.globalAlpha = this.opacity;
+        ctx.fillStyle = this.color;
+
+        if (this.type === 'heart') {
+          const s = this.size * 0.85;
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.3);
+          ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.6, s * 0.6, 0, s * 1.5);
+          ctx.bezierCurveTo(s * 1.6, s * 0.6, s, -s * 0.5, 0, s * 0.3);
+          ctx.fill();
+        } else if (this.type === 'petal') {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, this.size * 1.2, this.size * 0.6, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    function initParticles() {
+      const count = window.innerWidth < 640 ? 28 : 48;
+      particles = Array.from({ length: count }, () => new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    initParticles();
+    animateParticles();
+
+    /**
+     * 2. ROMANTIC AMBIENT MUSIC ENGINE (Web Audio API Soft Piano + Custom MP3 Support)
+     */
+    let audioCtx = null;
+    let isPlaying = false;
+    let pianoInterval = null;
+    let customAudio = null;
+
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+    const vinylDisc = document.getElementById('vinyl-disc');
+    const musicStatusText = document.getElementById('music-status-text');
+    const songTitleDisplay = document.getElementById('song-title-display');
+    const audioUploadInput = document.getElementById('audio-upload-input');
+
+    const romanticNotes = [
+      [261.63, 329.63, 392.00, 493.88],
+      [220.00, 261.63, 329.63, 392.00],
+      [174.61, 220.00, 261.63, 329.63],
+      [196.00, 246.94, 293.66, 329.63]
+    ];
+    let chordStep = 0;
+    let noteStep = 0;
+
+    function playSoftPianoNote(freq) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 2.5);
+    }
+
+    function startMusic() {
+      if (isPlaying) return;
+      isPlaying = true;
+      vinylDisc.classList.remove('vinyl-paused');
+      musicStatusText.textContent = 'Đang phát nhạc...';
+
+      if (customAudio) {
+        customAudio.play().catch(() => {});
+      } else {
+        playSoftPianoNote(romanticNotes[0][0]);
+        pianoInterval = setInterval(() => {
+          const currentChord = romanticNotes[chordStep];
+          const freq = currentChord[noteStep];
+          playSoftPianoNote(freq);
+
+          noteStep++;
+          if (noteStep >= currentChord.length) {
+            noteStep = 0;
+            chordStep = (chordStep + 1) % romanticNotes.length;
+          }
+        }, 750);
+      }
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      vinylDisc.classList.add('vinyl-paused');
+      musicStatusText.textContent = 'Đang tạm dừng';
+
+      if (customAudio) {
+        customAudio.pause();
+      }
+      if (pianoInterval) {
+        clearInterval(pianoInterval);
+        pianoInterval = null;
+      }
+    }
+
+    musicToggleBtn.addEventListener('click', () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
+
+    // Handle Custom MP3 Upload
+    audioUploadInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      stopMusic();
+      const dataUrl = await fileToDataURL(file);
+      const cleanName = file.name.replace(/\.[^/.]+$/, '');
+      appState.customAudioDataUrl = dataUrl;
+      appState.customAudioTitle = cleanName;
+      customAudio = new Audio(dataUrl);
+      customAudio.loop = true;
+      songTitleDisplay.textContent = cleanName;
+      startMusic();
+      await persistChanges('Đã lưu bài nhạc của hai đứa!');
+    });
+
+    /**
+     * 3. OPENING ENVELOPE INTERACTION
+     */
+    const envelopeOverlay = document.getElementById('envelope-overlay');
+    const envelopeTrigger = document.getElementById('envelope-trigger');
+    const openLetterBtn = document.getElementById('open-letter-btn');
+
+    function handleOpenEnvelope() {
+      if (envelopeTrigger.classList.contains('animating')) return;
+      envelopeTrigger.classList.add('animating');
+
+      startMusic();
+
+      setTimeout(() => {
+        envelopeOverlay.classList.add('opened');
+        triggerLetterReveal();
+      }, 1150);
+    }
+
+    envelopeTrigger.addEventListener('click', handleOpenEnvelope);
+    openLetterBtn.addEventListener('click', handleOpenEnvelope);
+
+    // Replay Envelope Button in Footer
+    document.getElementById('replay-envelope-btn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      envelopeTrigger.classList.remove('animating');
+      document.querySelectorAll('.letter-line').forEach(line => {
+        line.classList.remove('visible');
+      });
+      envelopeOverlay.classList.remove('opened');
+    });
+
+    /**
+     * 4. STAGGERED TEXT REVEAL & SCROLL OBSERVER
+     */
+    function triggerLetterReveal() {
+      const lines = document.querySelectorAll('.letter-line');
+      lines.forEach((line, index) => {
+        setTimeout(() => {
+          line.classList.add('visible');
+        }, index * 220);
+      });
+    }
+
+    const letterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.letter-line').forEach(line => letterObserver.observe(line));
+
+    const cascadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    /**
+     * 5. WEDDING-INVITATION STYLE TIMELINE DATA & RENDERING
+     */
+    const timelineContainer = document.getElementById('timeline-items-container');
+    const timelinePhotoReplacer = document.getElementById('timeline-photo-replacer');
+    let activeMilestoneId = null;
+
+    function renderTimeline() {
+      timelineContainer.innerHTML = '';
+      appState.milestones.forEach((item, index) => {
+        const isEven = index % 2 === 0;
+        const row = document.createElement('div');
+        row.className = `relative flex flex-col md:flex-row items-center ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} gap-6 md:gap-10 pl-10 md:pl-0`;
+
+        row.innerHTML = `
+          <!-- Timeline Center Heart Node -->
+          <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#fffdfa] border-2 border-[#c98a7c] text-[#9e5a52] flex items-center justify-center shadow-md z-10">
+            <i class="fa-solid fa-heart text-xs"></i>
+          </div>
+
+          <!-- Photo Card (Unfolds like wedding invitation) -->
+          <div class="w-full md:w-1/2 ${isEven ? 'md:pr-8' : 'md:pl-8'}">
+            <div class="wedding-cascade-card ${isEven ? '' : 'right-card'} fullsize-photo-frame relative group">
+              <img src="${item.image}" alt="${item.title}" class="cursor-zoom-in" onclick="openLightbox('${item.image}', '${item.title.replace(/'/g, "\\'")}')" />
+              <div class="mt-3 flex items-center justify-between gap-2 px-1">
+                <span contenteditable="true" onblur="updateMilestoneText('${item.id}', 'date', this.innerText)" class="text-[11px] font-medium text-[#9e5a52] uppercase tracking-wider outline-none focus:bg-[#fdf8f5] rounded px-1">${item.date}</span>
+                <button onclick="triggerReplaceMilestonePhoto('${item.id}')" class="edit-control px-3 py-1 rounded-full bg-[#f7eae4] hover:bg-[#ecd3ca] text-[#5c272d] text-xs font-medium transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-image"></i>
+                  <span>Thay ảnh</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone Text Description -->
+          <div class="w-full md:w-1/2 ${isEven ? 'md:pl-8 text-left' : 'md:pr-8 md:text-right text-left'}">
+            <div class="wedding-cascade-card ${isEven ? 'right-card' : ''} relative group bg-white/85 backdrop-blur-sm p-6 rounded-2xl border border-[#c98a7c]/25 shadow-sm">
+              <!-- Delete Milestone Button -->
+              <button onclick="deleteMilestone('${item.id}')" title="Xóa mốc thời gian này" class="edit-control absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#fdf2ee] hover:bg-[#b53845] text-[#b53845] hover:text-white border border-[#b53845]/20 flex items-center justify-center text-xs shadow-sm transition-all">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+              <span contenteditable="true" onblur="updateMilestoneText('${item.id}', 'date', this.innerText)" class="inline-block px-3 py-1 rounded-full bg-[#f7eae4] text-[#9e5a52] text-xs font-semibold mb-2 outline-none">
+                ${item.date}
+              </span>
+              <h3 contenteditable="true" onblur="updateMilestoneText('${item.id}', 'title', this.innerText)" class="font-serif-luxury text-2xl font-bold text-[#5c272d] outline-none focus:bg-[#fdf8f5] rounded px-1">
+                ${item.title}
+              </h3>
+              <p contenteditable="true" onblur="updateMilestoneText('${item.id}', 'description', this.innerText)" class="text-sm text-[#7a5c58] leading-relaxed mt-2 outline-none focus:bg-[#fdf8f5] rounded px-1">
+                ${item.description}
+              </p>
+            </div>
+          </div>
+        `;
+
+        timelineContainer.appendChild(row);
+      });
+
+      document.querySelectorAll('.wedding-cascade-card').forEach(card => {
+        cascadeObserver.observe(card);
+      });
+    }
+
+    window.deleteMilestone = async function(id) {
+      appState.milestones = appState.milestones.filter(m => m.id !== id);
+      renderTimeline();
+      await persistChanges('Đã xóa mốc thời gian kỷ niệm!');
+    };
+
+    window.triggerReplaceMilestonePhoto = function(id) {
+      activeMilestoneId = id;
+      timelinePhotoReplacer.click();
+    };
+
+    window.updateMilestoneText = async function(id, field, value) {
+      const target = appState.milestones.find(m => m.id === id);
+      if (target && target[field] !== value.trim()) {
+        target[field] = value.trim();
+        await persistChanges('Đã lưu nội dung kỷ niệm!');
+      }
+    };
+
+    timelinePhotoReplacer.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file || !activeMilestoneId) return;
+      const dataUrl = await optimizeImageFile(file);
+      const target = appState.milestones.find(m => m.id === activeMilestoneId);
+      if (target) {
+        target.image = dataUrl;
+        renderTimeline();
+        await persistChanges('Đã lưu ảnh kỷ niệm!');
+      }
+      timelinePhotoReplacer.value = '';
+    });
+
+    document.getElementById('add-milestone-btn').addEventListener('click', async () => {
+      const newId = 'm' + Date.now();
+      appState.milestones.push({
+        id: newId,
+        date: 'Kỷ Niệm Mới',
+        title: 'Khoảnh Khắc Đáng Nhớ Của Hai Đứa',
+        description: 'Nhấn vào dòng chữ này để viết lời nhắn kỷ niệm của hai đứa mình nhé...',
+        image: 'https://placehold.co/800x600/f7eae4/9e5a52?text=Nhan+Thay+Anh+Full+Size'
+      });
+      renderTimeline();
+      await persistChanges('Đã thêm mốc thời gian mới!');
+    });
+
+    /**
+     * 6. FULL-SIZE PHOTO ALBUM ("ALBUM KỶ NIỆM")
+     */
+    const albumGrid = document.getElementById('album-masonry-grid');
+    const albumUploadInput = document.getElementById('album-upload-input');
+
+    function renderAlbum() {
+      albumGrid.innerHTML = '';
+      appState.albumPhotos.forEach((photo) => {
+        const card = document.createElement('div');
+        card.className = 'masonry-item fullsize-photo-frame relative group';
+        card.innerHTML = `
+          <div class="relative overflow-hidden rounded-xl">
+            <img src="${photo.src}" alt="${photo.caption}" class="cursor-zoom-in transition-transform duration-500 group-hover:scale-[1.02]" onclick="openLightbox('${photo.src}', '${photo.caption.replace(/'/g, "\\'")}')" />
+            <button onclick="deleteAlbumPhoto('${photo.id}')" title="Xóa ảnh này" class="edit-control absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-[#b53845] flex items-center justify-center text-xs shadow-md transition-colors">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+          <p contenteditable="true" onblur="updateAlbumCaption('${photo.id}', this.innerText)" class="mt-3 text-center font-serif-luxury italic text-base text-[#5c272d] outline-none focus:bg-[#fdf8f5] rounded px-2">
+            ${photo.caption}
+          </p>
+        `;
+        albumGrid.appendChild(card);
+      });
+    }
+
+    albumUploadInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+      showToast('Đang tải và lưu ảnh full size...');
+      for (const file of files) {
+        const dataUrl = await optimizeImageFile(file);
+        appState.albumPhotos.unshift({
+          id: 'a' + Date.now() + Math.random().toString(36).slice(2, 6),
+          src: dataUrl,
+          caption: 'Khoảnh khắc yêu thương của hai đứa ❤️'
+        });
+      }
+      renderAlbum();
+      await persistChanges(`Đã lưu ${files.length} ảnh vào Album!`);
+      albumUploadInput.value = '';
+    });
+
+    window.deleteAlbumPhoto = async function(id) {
+      appState.albumPhotos = appState.albumPhotos.filter(p => p.id !== id);
+      renderAlbum();
+      await persistChanges('Đã xóa ảnh khỏi Album!');
+    };
+
+    window.updateAlbumCaption = async function(id, text) {
+      const target = appState.albumPhotos.find(p => p.id === id);
+      if (target && target.caption !== text.trim()) {
+        target.caption = text.trim();
+        await persistChanges('Đã lưu chú thích ảnh!');
+      }
+    };
+
+    /**
+     * 7. CUSTOM BLURRED BACKGROUND, AVATARS, CUSTOMIZER & STATE HYDRATION
+     */
+    const customBgLayer = document.getElementById('custom-bg-layer');
+    const customBgTint = document.getElementById('custom-bg-tint');
+    const bgImageInput = document.getElementById('bg-image-input');
+    const quickRemoveBgBtn = document.getElementById('quick-remove-bg-btn');
+    const inputBgBlur = document.getElementById('input-bg-blur');
+    const blurValueLabel = document.getElementById('blur-value-label');
+
+    function applyBackgroundVisuals() {
+      if (appState.bgImage) {
+        customBgLayer.style.backgroundImage = `url("${appState.bgImage}")`;
+        customBgLayer.style.filter = `blur(${appState.bgBlur}px)`;
+        customBgLayer.classList.add('active');
+        customBgTint.classList.add('active');
+        quickRemoveBgBtn.classList.remove('hidden');
+        quickRemoveBgBtn.classList.add('flex');
+      } else {
+        customBgLayer.style.backgroundImage = 'none';
+        customBgLayer.classList.remove('active');
+        customBgTint.classList.remove('active');
+        quickRemoveBgBtn.classList.add('hidden');
+        quickRemoveBgBtn.classList.remove('flex');
+      }
+      inputBgBlur.value = appState.bgBlur;
+      blurValueLabel.textContent = appState.bgBlur + 'px';
+    }
+
+    bgImageInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const dataUrl = await optimizeImageFile(file, 1400, 0.82);
+      appState.bgImage = dataUrl;
+      applyBackgroundVisuals();
+      await persistChanges('Đã cài và lưu ảnh nền mờ!');
+      bgImageInput.value = '';
+    });
+
+    inputBgBlur.addEventListener('input', (e) => {
+      appState.bgBlur = Number(e.target.value);
+      customBgLayer.style.filter = `blur(${appState.bgBlur}px)`;
+      blurValueLabel.textContent = appState.bgBlur + 'px';
+    });
+
+    async function clearBackgroundPhoto() {
+      appState.bgImage = '';
+      applyBackgroundVisuals();
+      await persistChanges('Đã xóa ảnh nền!');
+    }
+
+    document.getElementById('remove-bg-btn').addEventListener('click', clearBackgroundPhoto);
+    quickRemoveBgBtn.addEventListener('click', clearBackgroundPhoto);
+
+    function bindAvatarUpload(inputId, imgId, stateKey) {
+      const input = document.getElementById(inputId);
+      const img = document.getElementById(imgId);
+      input.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const dataUrl = await optimizeImageFile(file, 700, 0.85);
+        appState[stateKey] = dataUrl;
+        img.src = dataUrl;
+        await persistChanges('Đã lưu ảnh đại diện!');
+      });
+    }
+    bindAvatarUpload('boy-avatar-input', 'boy-avatar-img', 'boyAvatar');
+    bindAvatarUpload('girl-avatar-input', 'girl-avatar-img', 'girlAvatar');
+
+    function applyStateToUI() {
+      document.getElementById('boy-name-display').textContent = appState.boyName;
+      document.getElementById('girl-name-display').textContent = appState.girlName;
+      document.getElementById('distance-badge').textContent = appState.distanceText;
+      document.getElementById('letter-signature-name').textContent = appState.signatureText;
+
+      document.getElementById('input-boy-name').value = appState.boyName;
+      document.getElementById('input-girl-name').value = appState.girlName;
+      document.getElementById('input-distance-text').value = appState.distanceText;
+      document.getElementById('input-signature-text').value = appState.signatureText;
+
+      document.getElementById('boy-avatar-img').src = appState.boyAvatar;
+      document.getElementById('girl-avatar-img').src = appState.girlAvatar;
+
+      if (appState.customAudioDataUrl) {
+        customAudio = new Audio(appState.customAudioDataUrl);
+        customAudio.loop = true;
+        songTitleDisplay.textContent = appState.customAudioTitle || 'Giai Điệu Yêu Xa';
+      }
+
+      applyBackgroundVisuals();
+      renderTimeline();
+      renderAlbum();
+    }
+
+    // Customizer Modal
+    const customizerModal = document.getElementById('customizer-modal');
+    document.getElementById('open-customizer-btn').addEventListener('click', () => {
+      customizerModal.classList.remove('hidden');
+      customizerModal.classList.add('flex');
+    });
+    document.getElementById('close-customizer-btn').addEventListener('click', () => {
+      customizerModal.classList.add('hidden');
+      customizerModal.classList.remove('flex');
+    });
+    document.getElementById('save-customizer-btn').addEventListener('click', async () => {
+      appState.boyName = document.getElementById('input-boy-name').value.trim() || 'Minh Thuận';
+      appState.girlName = document.getElementById('input-girl-name').value.trim() || 'Thu Hà';
+      appState.distanceText = document.getElementById('input-distance-text').value.trim() || 'Đợi anh nhé nhất định anh sẽ cưới em';
+      appState.signatureText = document.getElementById('input-signature-text').value.trim() || 'Minh Thuận';
+
+      applyStateToUI();
+      await persistChanges('Đã lưu thông tin hai đứa!');
+
+      customizerModal.classList.add('hidden');
+      customizerModal.classList.remove('flex');
+    });
+
+    /**
+     * 8. SELF-CONTAINED SINGLE-FILE EXPORTER ("Xuất File Gửi Ẻm" - Auto Compressed < 20MB for GitHub)
+     */
+    document.getElementById('export-standalone-btn').addEventListener('click', async () => {
+      showToast('Đang tối ưu dung lượng ảnh để tải lên GitHub siêu nhẹ...');
+
+      const exportState = JSON.parse(JSON.stringify(appState));
+      exportState.boyAvatar = await compressDataUrl(exportState.boyAvatar, 450, 0.8);
+      exportState.girlAvatar = await compressDataUrl(exportState.girlAvatar, 450, 0.8);
+      exportState.bgImage = await compressDataUrl(exportState.bgImage, 1050, 0.72);
+
+      for (let i = 0; i < exportState.milestones.length; i++) {
+        exportState.milestones[i].image = await compressDataUrl(exportState.milestones[i].image, 1000, 0.74);
+      }
+      for (let i = 0; i < exportState.albumPhotos.length; i++) {
+        exportState.albumPhotos[i].src = await compressDataUrl(exportState.albumPhotos[i].src, 1000, 0.74);
+      }
+
+      const docClone = document.documentElement.cloneNode(true);
+
+      const clonedOverlay = docClone.querySelector('#envelope-overlay');
+      if (clonedOverlay) clonedOverlay.classList.remove('opened');
+      const clonedTrigger = docClone.querySelector('#envelope-trigger');
+      if (clonedTrigger) clonedTrigger.classList.remove('animating');
+
+      const clonedBody = docClone.querySelector('body');
+      if (clonedBody) clonedBody.classList.add('view-only');
+      const clonedViewText = docClone.querySelector('#view-mode-text');
+      if (clonedViewText) clonedViewText.textContent = 'Chỉnh Sửa';
+      const clonedViewIcon = docClone.querySelector('#view-mode-icon');
+      if (clonedViewIcon) clonedViewIcon.className = 'fa-solid fa-pen-to-square';
+
+      const embeddedScript = docClone.querySelector('#embedded-love-state');
+      if (embeddedScript) {
+        embeddedScript.textContent = JSON.stringify(exportState);
+      }
+
+      const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const sizeMB = (blob.size / (1024 * 1024)).toFixed(1);
+      const downloadUrl = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = downloadUrl;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(downloadUrl);
+
+      showToast(`Đã xuất file index.html (${sizeMB} MB) — sẵn sàng up GitHub!`);
+    });
+
+    // Lightbox Full-Size Image Viewer
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    window.openLightbox = function(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption || '';
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+    };
+
+    document.getElementById('close-lightbox-btn').addEventListener('click', () => {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    });
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+      }
+    });
+
+    // View Mode Toggle
+    const toggleViewModeBtn = document.getElementById('toggle-view-mode-btn');
+    const viewModeText = document.getElementById('view-mode-text');
+    const viewModeIcon = document.getElementById('view-mode-icon');
+
+    toggleViewModeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('view-only');
+      const isViewOnly = document.body.classList.contains('view-only');
+      viewModeText.textContent = isViewOnly ? 'Chỉnh Sửa' : 'Chế Độ Xem';
+      viewModeIcon.className = isViewOnly ? 'fa-solid fa-pen-to-square' : 'fa-solid fa-eye';
+    });
+
+    // Boot Sequence
+    (async function initApp() {
+      try {
+        const embeddedRaw = document.getElementById('embedded-love-state').textContent.trim();
+        if (embeddedRaw && embeddedRaw !== 'null') {
+          const parsedEmbedded = JSON.parse(embeddedRaw);
+          if (parsedEmbedded) {
+            appState = { ...appState, ...parsedEmbedded };
+          }
+        } else {
+          const savedDB = await loadAppStateFromDB();
+          if (savedDB) {
+            appState = { ...appState, ...savedDB };
+          }
+        }
+        if (appState.distanceText === 'Yêu Xa • Chung Một Bầu Trời') {
+          appState.distanceText = 'Đợi anh nhé nhất định anh sẽ cưới em';
+        }
+      } catch (e) {
+        console.warn('State load fallback:', e);
+      }
+      applyStateToUI();
+    })();
+  </script>
+</body>
+</html>
